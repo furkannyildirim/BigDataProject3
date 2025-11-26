@@ -1,39 +1,23 @@
 package com.example.project.entity;
 
-import lombok.Data;
-import org.springframework.data.cassandra.core.mapping.Table;
-import org.springframework.data.cassandra.core.mapping.Column;
-import org.springframework.data.cassandra.core.mapping.PrimaryKey;
-
+import lombok.Data; // Lombok kullanıyorsan kalsın, yoksa Getter/Setter ekle
 import java.io.Serializable;
 import java.sql.Timestamp;
 
+// DİKKAT: Tüm @Table, @Column, @PrimaryKey silindi.
+// Çünkü artık bu sınıfı veritabanıyla Spring değil, SPARK eşleştiriyor.
+
 @Data
-@Table("expenses")
 public class Expense implements Serializable {
-    @PrimaryKey
-    @Column("user_id")
-    private int userId;
 
-    @Column("department")
+    private int userId;      // Spark bunu "user_id" ile eşleştirecek (Service'de ayarladık)
     private String department;
-
-    @Column("date_time")
-    private Timestamp dateTime;
-
-    @Column("count")
+    private Timestamp dateTime; // Spark bunu "date_time" ile eşleştirecek
     private int count;
-
-    @Column("description")
     private String description;
-
-    @Column("payment")
     private double payment;
-
-    @Column("type")
     private String type;
+
     // Boş Constructor (Spark için gerekli)
     public Expense() {}
-
-
 }
